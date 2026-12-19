@@ -64,6 +64,116 @@
         }
 
     </style>
+    /* === PERBAIKAN TAMPILAN KHUSUS HP (MOBILE) === */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            /* 1. Header: logo & judul proporsional biar tidak tabrakan */
+            .header-container {
+                padding: 10px 12px;
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+            .header-container h1 {
+                font-size: 0.95rem;
+                line-height: 1.25;
+                padding: 0 4px;
+            }
+            .logo-header {
+                height: 34px;
+            }
+            #logo-kiri-khusus {
+                transform: scale(1.15);
+            }
+            #logo-kanan-khusus {
+                transform: scale(1.4);
+                margin-right: 0;
+            }
+
+            /* 2. Tombol navigasi: 1 baris lurus horizontal (swipe) & ukuran ringkas */
+            .nav-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                gap: 6px;
+                margin-bottom: 14px;
+                padding-bottom: 4px;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .nav-tabs::-webkit-scrollbar {
+                display: none;
+            }
+            .btn-tab {
+                flex: 0 0 auto;
+                min-width: auto;
+                padding: 7px 12px;
+                font-size: 0.78rem;
+                white-space: nowrap;
+                border-radius: 8px;
+            }
+
+            /* 3. Kartu & judul lebih ringkas */
+            .card {
+                padding: 14px;
+                margin-bottom: 14px;
+            }
+            h2 {
+                font-size: 1rem;
+                padding-bottom: 8px;
+            }
+
+            /* 4. Header Data Konsumen & dropdown biar tidak meluber keluar kartu */
+            #laman-kalkulator .card:first-child > div:first-child {
+                flex-direction: column;
+                align-items: flex-start !important;
+                gap: 10px;
+            }
+            #mode-kalkulator {
+                width: 100%;
+                max-width: 100% !important;
+                font-size: 0.85rem;
+            }
+
+            /* 5. Input & baris item kalkulator biar enak diketik */
+            .row > input,
+            .row > select {
+                flex: 1 1 100%;
+                font-size: 0.88rem;
+                padding: 9px;
+            }
+            .baris-data {
+                background: #FAFAFA;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 10px;
+                margin-bottom: 10px;
+            }
+            .baris-data .harga-item,
+            .baris-data .profit-item {
+                flex: 1 1 42%;
+            }
+
+            /* 6. Bagian 2 kolom di Data Penawaran, Logistik, & Cetak Doc jadi 1 kolom */
+            #panel-tabel-terpilih > div[style*="grid-template-columns"],
+            #panel-logistik-tugas,
+            #laman-invoice > div[style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* 7. Deep Edit bisa digeser horizontal biar input tidak gepeng */
+            #deep-edit-items-container {
+                overflow-x: auto;
+            }
+            #deep-edit-items-container > div[style*="grid-template-columns"] {
+                min-width: 620px;
+            }
+            .deep-edit-container > div[style*="justify-content: space-between"] {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
 </head>
 <body>
     <div id="datalist-container"></div><datalist id="list-trip-tersimpan"></datalist>
