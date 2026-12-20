@@ -13,8 +13,39 @@
     <style>
         :root { --bg-color: #F7F5F0; --card-bg: #FFFFFF; --text-main: #2C3E50; --accent: #D4A373; --border: #E6E2D8; --btn-hover: #b5895d; }
         body { font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-main); padding: 20px; max-width: 1200px; margin: auto; }
-        .header-container { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 10px 20px; background: white; border-radius: 12px; border: 1px solid var(--border); }
+        .header-container { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 10px 20px; background: white; border-radius: 12px; border: 1px solid var(--border); }
         .header-container h1 { margin: 0; font-size: 1.8rem; text-align: left; flex: 1; color: var(--text-main); font-weight: 700;}
+
+        /* Bar Status Sinkronisasi Cloud */
+        .sync-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 14px;
+            margin-bottom: 16px;
+            font-size: 0.82rem;
+            flex-wrap: wrap;
+        }
+        .sync-status { font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
+        .sync-actions { display: flex; gap: 6px; }
+        .btn-sync {
+            font-family: 'Poppins', sans-serif;
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #FAFAFA;
+            color: var(--text-main);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-sync:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
         .nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
         .btn-tab { font-family: 'Poppins', sans-serif; padding: 10px 15px; border: none; border-radius: 8px; cursor: pointer; background-color: var(--border); color: var(--text-main); font-weight: 600; flex: 1; min-width: 130px; }
         .btn-tab.active { background-color: var(--text-main); color: white; }
@@ -40,6 +71,8 @@
         .dashboard-box { flex: 1; padding: 15px; background: #FAFAFA; border: 1px solid var(--border); border-radius: 8px; text-align: center; }
         .dashboard-box .nilai { font-size: 1.4rem; font-weight: 700; color: var(--text-main); }
         .status-badge { padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; color: white; display: inline-block; cursor: pointer;}
+        .status-lunas { background-color: #27ae60; }
+        .status-belum { background-color: #e74c3c; }
         .task-item { display: flex; align-items: center; gap: 10px; padding: 10px; background: #FAFAFA; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; }
         .task-item.done { text-decoration: line-through; color: #7f8c8d; background: #f1f2f6; }
 
@@ -97,7 +130,7 @@
             .header-container {
                 padding: 8px 10px;
                 gap: 6px;
-                margin-bottom: 10px;
+                margin-bottom: 8px;
             }
             .header-container h1 {
                 font-size: 0.85rem;
@@ -109,6 +142,17 @@
             #logo-kanan-khusus {
                 transform: scale(1.35);
                 margin-right: 0;
+            }
+
+            .sync-bar {
+                padding: 6px 10px;
+                margin-bottom: 10px;
+                font-size: 0.72rem;
+                gap: 6px;
+            }
+            .btn-sync {
+                padding: 4px 8px;
+                font-size: 0.7rem;
             }
 
             .nav-tabs {
@@ -187,7 +231,6 @@
             }
             .baris-data span { font-size: 0.78rem; }
 
-            /* Ringkasan Biaya lebih proporsional di HP */
             .summary-card { margin-top: 16px; }
             .summary-card p, .summary-card strong {
                 font-size: 0.78rem;
@@ -195,7 +238,6 @@
             }
             .summary-card h3 { font-size: 0.9rem; }
 
-            /* Tabel, Checkbox, dan Teks Penawaran */
             table { font-size: 0.74rem !important; }
             th, td { padding: 7px 6px !important; }
             #panel-tabel-terpilih input[type="text"] { min-width: 110px; }
@@ -209,7 +251,6 @@
             }
             .dashboard-box .nilai { font-size: 1.05rem !important; }
 
-            /* Dropdown Pencarian Live di HP */
             .dropdown-trip-item { padding: 8px 10px; }
             .dropdown-trip-item .trip-title { font-size: 0.78rem; }
             .dropdown-trip-item .trip-meta { font-size: 0.68rem; }
@@ -233,14 +274,18 @@
 <body>
     <div id="datalist-container"></div>
     <div class="header-container">
-        <!-- Logo Kiri -->
         <img src="1000425674.png" alt="Logo Kiri" class="logo-header" id="logo-kiri-khusus">
-        
-        <!-- Judul di Tengah -->
         <h1 style="text-align: center; flex: 1;">PT AITRANS TOUR TRAVEL</h1>
-        
-        <!-- Logo Kanan -->
         <img src="1000477262.png" alt="Logo Kanan" class="logo-header" id="logo-kanan-khusus">
+    </div>
+
+    <!-- BAR STATUS SINKRONISASI CLOUD -->
+    <div class="sync-bar">
+        <span class="sync-status" id="sync-status-text">⏳ Menghubungkan ke Google Sheets...</span>
+        <div class="sync-actions">
+            <button class="btn-sync" onclick="tarikDataDariCloud(false)">🔄 Tarik Cloud</button>
+            <button class="btn-sync" onclick="kirimSemuaKeCloud(false)">☁️ Simpan Cloud</button>
+        </div>
     </div>
     
     <div class="nav-tabs">
@@ -431,15 +476,137 @@
         let activeDealIndexLogistik = null;
         let activeDealIndexKeuangan = null;
         let bulanPajakAktif = "";
+        let lamanAktif = "kalkulator";
+        let syncTimer = null;
 
-        const LINK_GOOGLE_SHEETS = 'https://script.google.com/macros/s/AKfycby2VbrNE_JBqXdNTY8q_-4LfhkGrPUw3JT7lciAPe2vlOXHHGmB957eStRTc2iOZOBNCg/exec';
+        /* === KONFIGURASI SINKRONISASI 2 ARAH GOOGLE SHEETS === */
+        const LINK_GOOGLE_SHEETS = 'https://script.google.com/macros/s/AKfycbwyMbmwBa127A16fCaMLVcnTg71WhqmVGe0KDoqGiRnlZnmtOEsdjGqbmA-IQ9XGM28Uw/exec';
+        const SYNC_KEYS = ['masterDataTravel_v2', 'historiPenawaran', 'historiDeal', 'dataStok', 'dataPajak', 'counterDokumen'];
 
-        function kirimKeSheets(dataKirim) {
-            fetch(LINK_GOOGLE_SHEETS, { method: 'POST', body: new URLSearchParams(dataKirim) })
-            .then(res => res.text())
-            .then(hasil => console.log("Berhasil Backup ke Sheets!", hasil))
-            .catch(err => console.error("Gagal Backup: ", err));
+        function formatJamSekarang() {
+            const now = new Date();
+            return now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         }
+
+        function setStatusSync(teks, warna = '#2C3E50') {
+            const el = document.getElementById('sync-status-text');
+            if (el) {
+                el.innerText = teks;
+                el.style.color = warna;
+            }
+        }
+
+        function kumpulkanDataLokal() {
+            const bundle = {};
+            SYNC_KEYS.forEach(key => {
+                const raw = localStorage.getItem(key);
+                if (raw !== null) {
+                    try { bundle[key] = JSON.parse(raw); }
+                    catch (e) { bundle[key] = raw; }
+                }
+            });
+            return bundle;
+        }
+
+        function adaDataPentingLokal() {
+            const penawaran = JSON.parse(localStorage.getItem('historiPenawaran') || '[]');
+            const deal = JSON.parse(localStorage.getItem('historiDeal') || '[]');
+            const stok = JSON.parse(localStorage.getItem('dataStok') || '[]');
+            const pajak = JSON.parse(localStorage.getItem('dataPajak') || '{}');
+            return penawaran.length > 0 || deal.length > 0 || stok.length > 0 || Object.keys(pajak).length > 0;
+        }
+
+        function simpanDanSync(key, valueObj) {
+            localStorage.setItem(key, JSON.stringify(valueObj));
+            jadwalkanSyncCloud();
+        }
+
+        function jadwalkanSyncCloud() {
+            setStatusSync('⏳ Menunggu simpan ke Cloud...', '#e67e22');
+            if (syncTimer) clearTimeout(syncTimer);
+            syncTimer = setTimeout(() => {
+                kirimSemuaKeCloud(true);
+            }, 800);
+        }
+
+        async function kirimSemuaKeCloud(silent = true) {
+            setStatusSync('⬆️ Menyimpan ke Google Sheets...', '#2980b9');
+            try {
+                const payload = { action: 'syncAll', data: kumpulkanDataLokal() };
+                const res = await fetch(LINK_GOOGLE_SHEETS, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+                if (json.status === 'ok') {
+                    setStatusSync(`☁️ Tersimpan di Cloud (${formatJamSekarang()})`, '#27ae60');
+                    if (!silent) alert('Semua data berhasil disimpan ke Google Sheets!');
+                } else {
+                    throw new Error(json.message || 'Respon server error');
+                }
+            } catch (err) {
+                console.error('Gagal sync ke Cloud:', err);
+                setStatusSync('⚠️ Gagal simpan ke Cloud (tersimpan lokal)', '#e74c3c');
+                if (!silent) alert('Gagal menyimpan ke Cloud. Cek koneksi internet kamu ya.');
+            }
+        }
+
+        async function tarikDataDariCloud(silent = true) {
+            setStatusSync('🔄 Menarik data dari Cloud...', '#2980b9');
+            try {
+                const res = await fetch(LINK_GOOGLE_SHEETS + '?t=' + Date.now());
+                const json = await res.json();
+                if (json.status === 'ok' && json.data) {
+                    const keysCloud = Object.keys(json.data);
+                    if (keysCloud.length > 0) {
+                        keysCloud.forEach(key => {
+                            if (SYNC_KEYS.includes(key)) {
+                                const val = typeof json.data[key] === 'string'
+                                    ? json.data[key]
+                                    : JSON.stringify(json.data[key]);
+                                localStorage.setItem(key, val);
+                            }
+                        });
+                        refreshLamanAktif();
+                        setStatusSync(`☁️ Sinkron dengan Cloud (${formatJamSekarang()})`, '#27ae60');
+                        if (!silent) alert('Data terbaru berhasil ditarik dari Google Sheets!');
+                    } else if (adaDataPentingLokal()) {
+                        setStatusSync('⬆️ Mengunggah data awal perangkat ini...', '#2980b9');
+                        await kirimSemuaKeCloud(true);
+                    } else {
+                        setStatusSync(`☁️ Terhubung (Cloud siap, ${formatJamSekarang()})`, '#27ae60');
+                    }
+                } else {
+                    throw new Error(json.message || 'Gagal membaca data');
+                }
+            } catch (err) {
+                console.error('Gagal tarik data Cloud:', err);
+                setStatusSync('⚠️ Mode Offline (pakai data lokal)', '#e67e22');
+                if (!silent) alert('Gagal menarik data dari Cloud. Cek koneksi internet atau izin Web App.');
+            }
+        }
+
+        function refreshLamanAktif() {
+            const tujuanEl = document.getElementById('tujuan');
+            initMasterData(tujuanEl ? tujuanEl.value : '');
+            if (lamanAktif === 'data-penawaran') {
+                if (activeTripIndex !== null) {
+                    const h = JSON.parse(localStorage.getItem('historiPenawaran')) || [];
+                    if (h[activeTripIndex]) pilihTripPenawaran(activeTripIndex);
+                    else muatPencarianTrip();
+                } else {
+                    muatPencarianTrip();
+                }
+            }
+            if (lamanAktif === 'rekap-deal') renderTabelDeal();
+            if (lamanAktif === 'logistik-tugas') initLamanLogistik();
+            if (lamanAktif === 'keuangan') initLamanKeuangan();
+            if (lamanAktif === 'pajak') muatDataPajak();
+            if (lamanAktif === 'invoice') initLamanInvoice();
+            if (lamanAktif === 'tagihan') renderDashboardTagihan();
+        }
+        /* ===================================================== */
 
         function tutupModal() { document.getElementById('modal-rincian').style.display = 'none'; }
         function getAngka(str) { return parseFloat(str.toString().replace(/\./g, '')) || 0; }
@@ -448,6 +615,7 @@
         flatpickr("#tanggal-trip", { mode: "range", dateFormat: "d F Y", onChange: function(d) { if(d.length === 2) { const hari = Math.round((d[1] - d[0]) / (1000 * 3600 * 24)); durasiTripTeks = `${hari + 1} Hari ${hari} Malam`; document.getElementById('keterangan-hari').innerText = durasiTripTeks; } } });
 
         function bukaLaman(id) {
+            lamanAktif = id;
             ['kalkulator', 'data-penawaran', 'rekap-deal', 'logistik-tugas', 'keuangan', 'pajak', 'invoice', 'tagihan'].forEach(l => document.getElementById('laman-' + l).style.display = 'none');
             document.getElementById('laman-' + id).style.display = 'block'; 
             document.querySelectorAll('.btn-tab').forEach(b => b.classList.remove('active')); 
@@ -515,7 +683,7 @@
         function simpanJatuhTempoTagihan(idx, val) {
             let deals = JSON.parse(localStorage.getItem('historiDeal'));
             deals[idx].jatuhTempo = val;
-            localStorage.setItem('historiDeal', JSON.stringify(deals));
+            simpanDanSync('historiDeal', deals);
             alert("Tanggal Jatuh Tempo Disimpan!");
         }
 
@@ -543,10 +711,11 @@
             }
             hitungSemua(); 
         }
-        function simpanKalkulasi() { let md = getMasterData(); let isMasterUpdated = false; const tujuanVal = document.getElementById('tujuan').value.trim() || 'Tanpa Tujuan'; if(tujuanVal !== 'Tanpa Tujuan' && !md.Tujuan.find(x => x.nama.toLowerCase() === tujuanVal.toLowerCase())) { md.Tujuan.push({nama: tujuanVal}); isMasterUpdated = true; } let f = []; document.querySelectorAll('.baris-data').forEach(b => { const kat = b.getAttribute('data-kategori'); const n = b.querySelector('.nama-item').value.trim(); const h = getAngka(b.querySelector('.harga-item').value); if(n) { f.push({ kategori: kat, nama: n, pax: parseFloat(b.querySelector('.pax-item').value)||0, harga: h, profit: getAngka(b.querySelector('.profit-item').value) }); if(!md[kat].find(x => x.nama.toLowerCase() === n.toLowerCase())) { let locToSave = (kat === 'Operasional' || kat === 'Transportasi') ? 'Umum' : tujuanVal; md[kat].push({nama: n, harga: h, lokasi: locToSave}); isMasterUpdated = true; } } }); if(isMasterUpdated) { localStorage.setItem('masterDataTravel_v2', JSON.stringify(md)); initMasterData(tujuanVal); } const profitKeseluruhan = getAngka(document.getElementById('nominal-keuntungan').innerText); let h = JSON.parse(localStorage.getItem('historiPenawaran')) || []; h.push({ namaKlien: document.getElementById('nama').value||'Tanpa Nama', tujuan: tujuanVal, durasi: durasiTripTeks, tanggalString: document.getElementById('tanggal-trip').value||'-', pax: document.getElementById('pax-utama').value||1, fasilitas: f, profitGlobal: profitKeseluruhan }); localStorage.setItem('historiPenawaran', JSON.stringify(h)); alert("Trip Tersimpan!"); bukaLaman('data-penawaran'); }
+        function simpanKalkulasi() { let md = getMasterData(); let isMasterUpdated = false; const tujuanVal = document.getElementById('tujuan').value.trim() || 'Tanpa Tujuan'; if(tujuanVal !== 'Tanpa Tujuan' && !md.Tujuan.find(x => x.nama.toLowerCase() === tujuanVal.toLowerCase())) { md.Tujuan.push({nama: tujuanVal}); isMasterUpdated = true; } let f = []; document.querySelectorAll('.baris-data').forEach(b => { const kat = b.getAttribute('data-kategori'); const n = b.querySelector('.nama-item').value.trim(); const h = getAngka(b.querySelector('.harga-item').value); if(n) { f.push({ kategori: kat, nama: n, pax: parseFloat(b.querySelector('.pax-item').value)||0, harga: h, profit: getAngka(b.querySelector('.profit-item').value) }); if(!md[kat].find(x => x.nama.toLowerCase() === n.toLowerCase())) { let locToSave = (kat === 'Operasional' || kat === 'Transportasi') ? 'Umum' : tujuanVal; md[kat].push({nama: n, harga: h, lokasi: locToSave}); isMasterUpdated = true; } } }); if(isMasterUpdated) { simpanDanSync('masterDataTravel_v2', md); initMasterData(tujuanVal); } const profitKeseluruhan = getAngka(document.getElementById('nominal-keuntungan').innerText); let h = JSON.parse(localStorage.getItem('historiPenawaran')) || []; h.push({ namaKlien: document.getElementById('nama').value||'Tanpa Nama', tujuan: tujuanVal, durasi: durasiTripTeks, tanggalString: document.getElementById('tanggal-trip').value||'-', pax: document.getElementById('pax-utama').value||1, fasilitas: f, profitGlobal: profitKeseluruhan }); simpanDanSync('historiPenawaran', h); alert("Trip Tersimpan & sedang disinkronkan ke Cloud!"); bukaLaman('data-penawaran'); }
 
-        /* === PENCARIAN LIVE DATA PENAWARAN (MUNCUL DARI 1 HURUF) === */
+        /* === PENCARIAN LIVE DATA PENAWARAN === */
         function muatPencarianTrip() {
+            activeTripIndex = null;
             document.getElementById('search-histori-trip').value = '';
             document.getElementById('dropdown-hasil-trip').style.display = 'none';
             document.getElementById('panel-tabel-terpilih').style.display = 'none';
@@ -634,9 +803,9 @@
             }
         });
 
-        function updateHoriz() { if(activeTripIndex===null) return; let h = JSON.parse(localStorage.getItem('historiPenawaran')); h[activeTripIndex].namaKlien = document.getElementById('horiz-nama').value; h[activeTripIndex].tujuan = document.getElementById('horiz-tujuan').value; h[activeTripIndex].pax = parseFloat(document.getElementById('horiz-pax').value)||1; document.getElementById('horiz-hargapax').innerText = Math.round(getAngka(document.getElementById('horiz-total').innerText) / h[activeTripIndex].pax).toLocaleString('id-ID'); localStorage.setItem('historiPenawaran', JSON.stringify(h)); rangkaiTeksPenawaran(); }
-        function duplikatTrip() { let h=JSON.parse(localStorage.getItem('historiPenawaran')); let c=JSON.parse(JSON.stringify(h[activeTripIndex])); c.namaKlien+=" (Copy)"; h.push(c); localStorage.setItem('historiPenawaran', JSON.stringify(h)); muatPencarianTrip(); alert("Diduplikat!"); }
-        function hapusTrip() { if(confirm("Yakin hapus?")) { let h=JSON.parse(localStorage.getItem('historiPenawaran')); h.splice(activeTripIndex, 1); localStorage.setItem('historiPenawaran', JSON.stringify(h)); muatPencarianTrip(); } }
+        function updateHoriz() { if(activeTripIndex===null) return; let h = JSON.parse(localStorage.getItem('historiPenawaran')); h[activeTripIndex].namaKlien = document.getElementById('horiz-nama').value; h[activeTripIndex].tujuan = document.getElementById('horiz-tujuan').value; h[activeTripIndex].pax = parseFloat(document.getElementById('horiz-pax').value)||1; document.getElementById('horiz-hargapax').innerText = Math.round(getAngka(document.getElementById('horiz-total').innerText) / h[activeTripIndex].pax).toLocaleString('id-ID'); simpanDanSync('historiPenawaran', h); rangkaiTeksPenawaran(); }
+        function duplikatTrip() { let h=JSON.parse(localStorage.getItem('historiPenawaran')); let c=JSON.parse(JSON.stringify(h[activeTripIndex])); c.namaKlien+=" (Copy)"; h.push(c); simpanDanSync('historiPenawaran', h); muatPencarianTrip(); alert("Diduplikat!"); }
+        function hapusTrip() { if(confirm("Yakin hapus?")) { let h=JSON.parse(localStorage.getItem('historiPenawaran')); h.splice(activeTripIndex, 1); simpanDanSync('historiPenawaran', h); muatPencarianTrip(); } }
         function kalkulasiProfitPersen(el, i) { let persen = parseFloat(el.value) || 0; let harga = tempFasilitasData[i].harga; let profit = harga * (persen/100); tempFasilitasData[i].profit = profit; document.getElementById(`input-profit-${i}`).value = profit.toLocaleString('id-ID'); updateDeepTotal(); }
         function formatDeepInput(el, i, fld) { let v = el.value.replace(/[^,\d]/g,''); el.value = v ? parseInt(v).toLocaleString('id-ID'):''; tempFasilitasData[i][fld] = getAngka(el.value); updateDeepTotal(); }
         function bukaDeepEdit() { const trip = JSON.parse(localStorage.getItem('historiPenawaran'))[activeTripIndex]; tempFasilitasData = JSON.parse(JSON.stringify(trip.fasilitas)); document.getElementById('deep-profit-global').value = (trip.profitGlobal || 0).toLocaleString('id-ID'); renderDeepEditItems(); document.getElementById('deep-edit-container').style.display = 'block'; }
@@ -645,7 +814,7 @@
         function tambahBarisDeepEdit() { tempFasilitasData.push({ kategori: document.getElementById('deep-tambah-kategori').value, nama: 'Baru', pax: document.getElementById('horiz-pax').value||1, harga: 0, profit: 0 }); renderDeepEditItems(); }
         function hapusBarisDeepEdit(i) { tempFasilitasData.splice(i, 1); renderDeepEditItems(); updateDeepTotal(); }
         function updateDeepTotal() { tempFasilitasData.forEach((f, i) => { const el=document.getElementById(`deep-sub-${i}`); if(el) el.innerText=`Rp ${((f.harga*f.pax)+(f.profit*f.pax)).toLocaleString('id-ID')}`; }); }
-        function simpanDeepEdit() { let h = JSON.parse(localStorage.getItem('historiPenawaran')); h[activeTripIndex].fasilitas = tempFasilitasData; h[activeTripIndex].profitGlobal = getAngka(document.getElementById('deep-profit-global').value); localStorage.setItem('historiPenawaran', JSON.stringify(h)); tutupDeepEdit(); pilihTripPenawaran(activeTripIndex); alert("Rincian Diperbarui!"); }
+        function simpanDeepEdit() { let h = JSON.parse(localStorage.getItem('historiPenawaran')); h[activeTripIndex].fasilitas = tempFasilitasData; h[activeTripIndex].profitGlobal = getAngka(document.getElementById('deep-profit-global').value); simpanDanSync('historiPenawaran', h); tutupDeepEdit(); pilihTripPenawaran(activeTripIndex); alert("Rincian Diperbarui!"); }
         function rangkaiTeksPenawaran() { const t = JSON.parse(localStorage.getItem('historiPenawaran'))[activeTripIndex]; let teks = `Halo Kak ${document.getElementById('horiz-nama').value}!\nPenawaran trip *${document.getElementById('horiz-tujuan').value}*:\nTanggal: ${t.tanggalString}\n${t.durasi}\nHarga: *Rp ${document.getElementById('horiz-hargapax').innerText} / pax*\n\n*FASILITAS:*\n`; let grp = {}; document.querySelectorAll('.cb-fasilitas:checked').forEach(cb => { const k=cb.getAttribute('data-kategori'); if(!grp[k]) grp[k]=[]; grp[k].push(cb.value); }); for (const [k, d] of Object.entries(grp)) { teks += `\n[${k}]\n`; d.forEach(n => teks += `- ${n}\n`); } document.getElementById('box-copypaste').value = teks; }
         function copyKeClipboard() { document.getElementById('box-copypaste').select(); document.execCommand('copy'); }
         function simpanKeDeal() { 
@@ -658,8 +827,6 @@
                 if(ori) f.push(ori); 
             }); 
             let h = JSON.parse(localStorage.getItem('historiDeal')) || []; 
-            
-            const pModal = getAngka(document.getElementById('horiz-total').innerText) - getAngka(document.getElementById('horiz-profit').innerText);
             const pProfit = getAngka(document.getElementById('horiz-profit').innerText);
             const pTotal = getAngka(document.getElementById('horiz-total').innerText);
             const pNama = document.getElementById('horiz-nama').value;
@@ -671,35 +838,28 @@
                 profit: pProfit, grandTotal: pTotal, fasilitasLengkap: f, 
                 tanggalString: t.tanggalString, tasks: [], logistikDipakai: [], keuangan: [] 
             }); 
-            localStorage.setItem('historiDeal', JSON.stringify(h)); 
-
-            kirimKeSheets({
-                sheet: "Deal", action: "tambahDeal",
-                tglDeal: tglClosing, nama: pNama, tujuan: pTujuan, pax: pPax,
-                modal: pModal, profit: pProfit, total: pTotal
-            });
-
-            alert("Deal Tersimpan & Ter-backup ke Cloud!"); 
+            simpanDanSync('historiDeal', h); 
+            alert("Deal Tersimpan & disinkronkan ke Cloud!"); 
             bukaLaman('rekap-deal'); 
         }
 
         function renderTabelDeal() { const h = JSON.parse(localStorage.getItem('historiDeal')) || []; const tb = document.getElementById('isi-tabel-deal'); tb.innerHTML = ''; h.forEach((d, i) => { const bln = d.tglDeal ? d.tglDeal.substring(0, 7) : '-'; const hargapax = Math.round(d.grandTotal/d.pax); tb.innerHTML += `<tr><td><b>${bln}</b></td><td>${d.nama}</td><td>${d.tujuan}</td><td>${d.pax}</td><td>Rp ${parseInt(d.grandTotal - d.profit).toLocaleString('id-ID')}</td><td style="color:#2980b9; font-weight:bold;">Rp ${parseInt(d.profit).toLocaleString('id-ID')}</td><td>Rp ${parseInt(d.grandTotal).toLocaleString('id-ID')}</td><td>Rp ${hargapax.toLocaleString('id-ID')}</td><td style="text-align:center;"><button class="btn-icon" onclick="lihatDetailDeal(${i})">📄</button><button class="btn-icon" onclick="hapusDeal(${i})" style="color:#e74c3c;">🗑️</button></td></tr>`; }); }
-        function hapusDeal(i) { if(confirm("Hapus?")) { let h=JSON.parse(localStorage.getItem('historiDeal')); h.splice(i,1); localStorage.setItem('historiDeal', JSON.stringify(h)); renderTabelDeal(); } }
+        function hapusDeal(i) { if(confirm("Hapus?")) { let h=JSON.parse(localStorage.getItem('historiDeal')); h.splice(i,1); simpanDanSync('historiDeal', h); renderTabelDeal(); } }
         function lihatDetailDeal(i) { const d = JSON.parse(localStorage.getItem('historiDeal'))[i]; document.getElementById('modal-judul').innerText = `Rincian: ${d.nama}`; let html = `<div style="display:flex; justify-content:space-between; border-bottom:2px solid var(--accent); padding-bottom:10px; margin-bottom:15px;"><div><b>Tujuan:</b> ${d.tujuan}<br><b>Pax:</b> ${d.pax}</div><div style="text-align:right;"><b>Profit:</b> Rp ${parseInt(d.profit).toLocaleString('id-ID')}<br><b style="font-size:1.1rem; color:var(--text-main);">Total Akhir: Rp ${parseInt(d.grandTotal).toLocaleString('id-ID')}</b></div></div>`; ['Operasional', 'Transportasi', 'Penginapan', 'Wisata', 'Makan'].forEach(k => { let fKat = d.fasilitasLengkap.filter(x => x.kategori === k); if(fKat.length > 0) { html += `<div style="background:#f1f2f6; padding:5px 10px; font-weight:bold; margin-top:10px;">[${k}]</div><ul style="padding-left:20px;">`; fKat.forEach(f => html += `<li><b>${f.nama}</b> - ${f.pax} Unit - @ Rp ${f.harga.toLocaleString('id-ID')} <br><small color="#7f8c8d">(Subtotal: Rp ${((f.harga*f.pax)+(f.profit*f.pax)).toLocaleString('id-ID')})</small></li>`); html += `</ul>`; } }); document.getElementById('modal-isi').innerHTML = html; document.getElementById('modal-rincian').style.display = 'flex'; }
         function eksporRekapDeal(format) { const h = JSON.parse(localStorage.getItem('historiDeal')) || []; if(h.length === 0) return alert("Kosong."); let header = ["Bulan", "Nama", "Tujuan", "Pax", "Grand Total (Modal)", "Profit (Rp)", "Total Akhir (Rp)", "Harga/Pax"]; let data = h.map(d => [d.tglDeal?d.tglDeal.substring(0,7):'-', d.nama, d.tujuan, d.pax, (d.grandTotal-d.profit), d.profit, d.grandTotal, Math.round(d.grandTotal/d.pax)]); if(format === 'excel') { const ws = XLSX.utils.aoa_to_sheet([header, ...data]); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Rekap Deal"); XLSX.writeFile(wb, "Rekap_Deal.xlsx"); } }
 
         function initLamanLogistik() { renderStokMaster(); const deals = JSON.parse(localStorage.getItem('historiDeal')) || []; const sel = document.getElementById('pilih-deal-logistik'); sel.innerHTML = '<option value="">-- Pilih Trip --</option>'; deals.forEach((d, i) => sel.innerHTML += `<option value="${i}">${d.nama} - ${d.tujuan}</option>`); document.getElementById('panel-logistik-tugas').style.display = 'none'; }
         function getStok() { return JSON.parse(localStorage.getItem('dataStok')) || []; }
-        function tambahStokMaster() { const n = document.getElementById('nama-stok-baru').value.trim(); const q = parseInt(document.getElementById('qty-stok-baru').value); if(!n || isNaN(q) || q <= 0) return; let s = getStok(); const index = s.findIndex(x => x.nama.toLowerCase() === n.toLowerCase()); if(index > -1) s[index].qty += q; else s.push({ nama: n, qty: q }); localStorage.setItem('dataStok', JSON.stringify(s)); document.getElementById('nama-stok-baru').value=''; document.getElementById('qty-stok-baru').value=''; renderStokMaster(); }
+        function tambahStokMaster() { const n = document.getElementById('nama-stok-baru').value.trim(); const q = parseInt(document.getElementById('qty-stok-baru').value); if(!n || isNaN(q) || q <= 0) return; let s = getStok(); const index = s.findIndex(x => x.nama.toLowerCase() === n.toLowerCase()); if(index > -1) s[index].qty += q; else s.push({ nama: n, qty: q }); simpanDanSync('dataStok', s); document.getElementById('nama-stok-baru').value=''; document.getElementById('qty-stok-baru').value=''; renderStokMaster(); }
         function renderStokMaster() { const stok = getStok(); const tb = document.getElementById('tabel-stok-master'); tb.innerHTML = ''; const selAlok = document.getElementById('pilih-barang-alokasi'); selAlok.innerHTML = ''; stok.forEach((s, i) => { tb.innerHTML += `<tr><td>${s.nama}</td><td><b style="font-size:1.1rem; color:var(--text-main);">${s.qty}</b></td><td><button class="btn-icon" style="color:#e74c3c;" onclick="hapusStok(${i})">X</button></td></tr>`; selAlok.innerHTML += `<option value="${i}">${s.nama} (Sisa: ${s.qty})</option>`; }); }
-        function hapusStok(i) { let s = getStok(); s.splice(i, 1); localStorage.setItem('dataStok', JSON.stringify(s)); renderStokMaster(); }
+        function hapusStok(i) { let s = getStok(); s.splice(i, 1); simpanDanSync('dataStok', s); renderStokMaster(); }
         function muatDataLogistikTugas() { activeDealIndexLogistik = document.getElementById('pilih-deal-logistik').value; if(activeDealIndexLogistik === "") { document.getElementById('panel-logistik-tugas').style.display = 'none'; return; } document.getElementById('panel-logistik-tugas').style.display = 'grid'; renderAlokasiTrip(); renderTasks(); document.getElementById('notif-stok').innerText = ''; }
-        function alokasikanBarang() { const iStok = document.getElementById('pilih-barang-alokasi').value; const butuh = parseInt(document.getElementById('qty-alokasi').value); if(iStok === "" || !butuh) return; let stok = getStok(); let barang = stok[iStok]; if(butuh > barang.qty) { document.getElementById('notif-stok').innerText = `⚠️ Kurang!`; return; } barang.qty -= butuh; localStorage.setItem('dataStok', JSON.stringify(stok)); let deals = JSON.parse(localStorage.getItem('historiDeal')); if(!deals[activeDealIndexLogistik].logistikDipakai) deals[activeDealIndexLogistik].logistikDipakai = []; const idxAlok = deals[activeDealIndexLogistik].logistikDipakai.findIndex(x => x.nama === barang.nama); if(idxAlok > -1) deals[activeDealIndexLogistik].logistikDipakai[idxAlok].qty += butuh; else deals[activeDealIndexLogistik].logistikDipakai.push({ nama: barang.nama, qty: butuh }); localStorage.setItem('historiDeal', JSON.stringify(deals)); document.getElementById('qty-alokasi').value = ''; document.getElementById('notif-stok').innerText = ''; renderStokMaster(); renderAlokasiTrip(); }
+        function alokasikanBarang() { const iStok = document.getElementById('pilih-barang-alokasi').value; const butuh = parseInt(document.getElementById('qty-alokasi').value); if(iStok === "" || !butuh) return; let stok = getStok(); let barang = stok[iStok]; if(butuh > barang.qty) { document.getElementById('notif-stok').innerText = `⚠️ Kurang!`; return; } barang.qty -= butuh; simpanDanSync('dataStok', stok); let deals = JSON.parse(localStorage.getItem('historiDeal')); if(!deals[activeDealIndexLogistik].logistikDipakai) deals[activeDealIndexLogistik].logistikDipakai = []; const idxAlok = deals[activeDealIndexLogistik].logistikDipakai.findIndex(x => x.nama === barang.nama); if(idxAlok > -1) deals[activeDealIndexLogistik].logistikDipakai[idxAlok].qty += butuh; else deals[activeDealIndexLogistik].logistikDipakai.push({ nama: barang.nama, qty: butuh }); simpanDanSync('historiDeal', deals); document.getElementById('qty-alokasi').value = ''; document.getElementById('notif-stok').innerText = ''; renderStokMaster(); renderAlokasiTrip(); }
         function renderAlokasiTrip() { const deals = JSON.parse(localStorage.getItem('historiDeal')); const jajanTrip = deals[activeDealIndexLogistik].logistikDipakai || []; const ul = document.getElementById('list-alokasi-trip'); ul.innerHTML = ''; if(jajanTrip.length === 0) ul.innerHTML = "<li>Kosong.</li>"; else jajanTrip.forEach(j => ul.innerHTML += `<li>✅ ${j.nama} : <b>${j.qty}</b></li>`); }
         function renderTasks() { const deals = JSON.parse(localStorage.getItem('historiDeal')); const tasks = deals[activeDealIndexLogistik].tasks || []; const c = document.getElementById('container-tugas'); c.innerHTML = ''; if(tasks.length === 0) c.innerHTML = "<p style='color:#7f8c8d; font-size:0.9rem;'>Kosong.</p>"; tasks.forEach((t, i) => { const isDone = t.status ? 'checked' : ''; const clDone = t.status ? 'done' : ''; c.innerHTML += `<div class="task-item ${clDone}"><input type="checkbox" onchange="toggleTask(${i})" ${isDone}><span style="flex:1;">${t.teks}</span><button class="btn-icon" style="color:#e74c3c;" onclick="hapusTask(${i})">X</button></div>`; }); }
-        function tambahTugas() { const input = document.getElementById('input-tugas-baru'); if(!input.value) return; let deals = JSON.parse(localStorage.getItem('historiDeal')); if(!deals[activeDealIndexLogistik].tasks) deals[activeDealIndexLogistik].tasks = []; deals[activeDealIndexLogistik].tasks.push({ teks: input.value, status: false }); localStorage.setItem('historiDeal', JSON.stringify(deals)); input.value = ''; renderTasks(); }
-        function toggleTask(i) { let deals = JSON.parse(localStorage.getItem('historiDeal')); deals[activeDealIndexLogistik].tasks[i].status = !deals[activeDealIndexLogistik].tasks[i].status; localStorage.setItem('historiDeal', JSON.stringify(deals)); renderTasks(); }
-        function hapusTask(i) { let deals = JSON.parse(localStorage.getItem('historiDeal')); deals[activeDealIndexLogistik].tasks.splice(i, 1); localStorage.setItem('historiDeal', JSON.stringify(deals)); renderTasks(); }
+        function tambahTugas() { const input = document.getElementById('input-tugas-baru'); if(!input.value) return; let deals = JSON.parse(localStorage.getItem('historiDeal')); if(!deals[activeDealIndexLogistik].tasks) deals[activeDealIndexLogistik].tasks = []; deals[activeDealIndexLogistik].tasks.push({ teks: input.value, status: false }); simpanDanSync('historiDeal', deals); input.value = ''; renderTasks(); }
+        function toggleTask(i) { let deals = JSON.parse(localStorage.getItem('historiDeal')); deals[activeDealIndexLogistik].tasks[i].status = !deals[activeDealIndexLogistik].tasks[i].status; simpanDanSync('historiDeal', deals); renderTasks(); }
+        function hapusTask(i) { let deals = JSON.parse(localStorage.getItem('historiDeal')); deals[activeDealIndexLogistik].tasks.splice(i, 1); simpanDanSync('historiDeal', deals); renderTasks(); }
 
         function initLamanKeuangan() { const deals = JSON.parse(localStorage.getItem('historiDeal')) || []; const sel = document.getElementById('pilih-deal-keuangan'); sel.innerHTML = '<option value="">-- Pilih Trip --</option>'; deals.forEach((d, i) => sel.innerHTML += `<option value="${i}">${d.nama} - ${d.tujuan}</option>`); document.getElementById('mode-keuangan').value = 'trip'; ubahModeKeuangan(); document.getElementById('tgl-trx').valueAsDate = new Date(); }
         function ubahModeKeuangan() { 
@@ -836,13 +996,7 @@
             
             if(!deals[activeDealIndexKeuangan].keuangan) deals[activeDealIndexKeuangan].keuangan = []; 
             deals[activeDealIndexKeuangan].keuangan.push({ tanggal: tgl, tipe: tipe, kategori: kat, keterangan: ket, nominal: nom }); 
-            localStorage.setItem('historiDeal', JSON.stringify(deals)); 
-            
-            kirimKeSheets({
-                sheet: "Kas", action: "tambahKas",
-                tanggal: tgl, trip: deals[activeDealIndexKeuangan].nama,
-                tipe: tipe, kategori: kat, keterangan: ket, nominal: nom
-            });
+            simpanDanSync('historiDeal', deals); 
 
             document.getElementById('ket-trx').value = ''; 
             document.getElementById('nominal-trx').value = ''; 
@@ -850,7 +1004,7 @@
             renderTabelKeuangan(); 
         }
         
-        function hapusTransaksi(i) { if(confirm("Hapus?")) { let deals = JSON.parse(localStorage.getItem('historiDeal')); deals[activeDealIndexKeuangan].keuangan.splice(i, 1); localStorage.setItem('historiDeal', JSON.stringify(deals)); renderDashboardKeuangan(); renderTabelKeuangan(); } }
+        function hapusTransaksi(i) { if(confirm("Hapus?")) { let deals = JSON.parse(localStorage.getItem('historiDeal')); deals[activeDealIndexKeuangan].keuangan.splice(i, 1); simpanDanSync('historiDeal', deals); renderDashboardKeuangan(); renderTabelKeuangan(); } }
         function renderTabelKeuangan() { const deals = JSON.parse(localStorage.getItem('historiDeal')); const trx = deals[activeDealIndexKeuangan].keuangan || []; const tbody = document.getElementById('tabel-transaksi-keuangan'); tbody.innerHTML = ''; if(trx.length === 0) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">Kosong.</td></tr>`; return; } trx.forEach((t, i) => { const masuk = t.tipe === 'Masuk' ? `Rp ${t.nominal.toLocaleString('id-ID')}` : '-'; const keluar = t.tipe === 'Keluar' ? `Rp ${t.nominal.toLocaleString('id-ID')}` : '-'; tbody.innerHTML += `<tr><td>${t.tanggal}</td><td>${t.tipe}</td><td>${t.kategori}</td><td>${t.keterangan}</td><td style="${t.tipe==='Masuk'?'color:#27ae60;font-weight:bold;':''}">${masuk}</td><td style="${t.tipe==='Keluar'?'color:#e74c3c;font-weight:bold;':''}">${keluar}</td><td style="text-align:center;"><button class="btn-icon" style="color:#e74c3c; font-size:1rem;" onclick="hapusTransaksi(${i})">X</button></td></tr>`; }); }
         function muatDataKeuanganBulanan() { 
             const bln = document.getElementById('pilih-bulan-keuangan').value; 
@@ -910,9 +1064,9 @@
         function muatDataPajak() { bulanPajakAktif = document.getElementById('pilih-bulan-pajak').value; if(!bulanPajakAktif) return; document.getElementById('panel-pajak').style.display = 'block'; let deals = JSON.parse(localStorage.getItem('historiDeal')) || []; let totalPemasukanBulanIni = 0; let rincianOrder = []; deals.forEach((trip) => { const trx = trip.keuangan || []; let uangMasukTripIni = 0; trx.forEach(t => { if(t.tanggal.startsWith(bulanPajakAktif) && t.tipe === 'Masuk' && t.kategori === 'Pelunasan/DP Klien') { uangMasukTripIni += t.nominal; totalPemasukanBulanIni += t.nominal; } }); if(uangMasukTripIni > 0) { rincianOrder.push({ nama: trip.nama, tujuan: trip.tujuan, masuk: uangMasukTripIni }); } }); document.getElementById('dash-pajak-omzet').innerText = `Rp ${totalPemasukanBulanIni.toLocaleString('id-ID')}`; document.getElementById('dash-pajak-terutang').innerText = `Rp ${(totalPemasukanBulanIni * 0.005).toLocaleString('id-ID')}`; const tbody = document.getElementById('tabel-rincian-omzet'); tbody.innerHTML = ''; if(rincianOrder.length === 0) { tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Kosong.</td></tr>`; } else { rincianOrder.forEach(trip => { tbody.innerHTML += `<tr><td>${bulanPajakAktif}</td><td>${trip.nama}</td><td>${trip.tujuan}</td><td style="font-weight:bold; color:#27ae60;">Rp ${trip.masuk.toLocaleString('id-ID')}</td></tr>`; }); } muatStatusPajak(); }
         function getDataPajak() { return JSON.parse(localStorage.getItem('dataPajak')) || {}; }
         function muatStatusPajak() { const info = getDataPajak()[bulanPajakAktif] || { status: 'belum', gambar: null }; const badge = document.getElementById('status-badge-pajak'); if(info.status === 'lunas') { badge.className = "status-badge status-lunas"; badge.innerText = "LUNAS DIBAYAR"; } else { badge.className = "status-badge status-belum"; badge.innerText = "BELUM BAYAR (KLIK LUNAS)"; } const areaGbr = document.getElementById('area-gambar-pajak'); if(info.gambar) { areaGbr.innerHTML = `<img src="${info.gambar}" style="max-width:100%; max-height:200px; border-radius:8px;"><br><button class="btn-icon" style="color:#e74c3c;" onclick="hapusBuktiPajak()">🗑️ Hapus Bukti</button>`; } else { areaGbr.innerHTML = `<span style="color:#e74c3c;">Belum ada arsip bukti.</span>`; } }
-        function toggleStatusPajak() { let dp = getDataPajak(); if(!dp[bulanPajakAktif]) dp[bulanPajakAktif] = { status: 'belum', gambar: null }; if(dp[bulanPajakAktif].status === 'belum') { if(confirm("Tandai LUNAS?")) dp[bulanPajakAktif].status = 'lunas'; } else { if(confirm("Batalkan Lunas?")) dp[bulanPajakAktif].status = 'belum'; } localStorage.setItem('dataPajak', JSON.stringify(dp)); muatStatusPajak(); }
-        function simpanBuktiPajak() { const fileIn = document.getElementById('upload-bukti-pajak'); if(fileIn.files.length === 0) return; const reader = new FileReader(); reader.onload = function(e) { let dp = getDataPajak(); if(!dp[bulanPajakAktif]) dp[bulanPajakAktif] = { status: 'belum', gambar: null }; dp[bulanPajakAktif].gambar = e.target.result; dp[bulanPajakAktif].status = 'lunas'; localStorage.setItem('dataPajak', JSON.stringify(dp)); fileIn.value = ''; muatStatusPajak(); }; reader.readAsDataURL(fileIn.files[0]); }
-        function hapusBuktiPajak() { if(confirm("Hapus bukti?")) { let dp = getDataPajak(); if(dp[bulanPajakAktif]) { dp[bulanPajakAktif].gambar = null; localStorage.setItem('dataPajak', JSON.stringify(dp)); muatStatusPajak(); } } }
+        function toggleStatusPajak() { let dp = getDataPajak(); if(!dp[bulanPajakAktif]) dp[bulanPajakAktif] = { status: 'belum', gambar: null }; if(dp[bulanPajakAktif].status === 'belum') { if(confirm("Tandai LUNAS?")) dp[bulanPajakAktif].status = 'lunas'; } else { if(confirm("Batalkan Lunas?")) dp[bulanPajakAktif].status = 'belum'; } simpanDanSync('dataPajak', dp); muatStatusPajak(); }
+        function simpanBuktiPajak() { const fileIn = document.getElementById('upload-bukti-pajak'); if(fileIn.files.length === 0) return; const reader = new FileReader(); reader.onload = function(e) { let dp = getDataPajak(); if(!dp[bulanPajakAktif]) dp[bulanPajakAktif] = { status: 'belum', gambar: null }; dp[bulanPajakAktif].gambar = e.target.result; dp[bulanPajakAktif].status = 'lunas'; simpanDanSync('dataPajak', dp); fileIn.value = ''; muatStatusPajak(); }; reader.readAsDataURL(fileIn.files[0]); }
+        function hapusBuktiPajak() { if(confirm("Hapus bukti?")) { let dp = getDataPajak(); if(dp[bulanPajakAktif]) { dp[bulanPajakAktif].gambar = null; simpanDanSync('dataPajak', dp); muatStatusPajak(); } } }
 
         function terbilang(a){let b=["","Satu","Dua","Tiga","Empat","Lima","Enam","Tujuh","Delapan","Sembilan","Sepuluh","Sebelas"];if(a<12)return b[a];else if(a<20)return terbilang(a-10)+" Belas";else if(a<100)return terbilang(Math.floor(a/10))+" Puluh "+terbilang(a%10);else if(a<200)return"Seratus "+terbilang(a-100);else if(a<1000)return terbilang(Math.floor(a/100))+" Ratus "+terbilang(a%100);else if(a<2000)return"Seribu "+terbilang(a-1000);else if(a<1000000)return terbilang(Math.floor(a/1000))+" Ribu "+terbilang(a%1000);else if(a<1000000000)return terbilang(Math.floor(a/1000000))+" Juta "+terbilang(a%1000000);return"";}
         function initLamanInvoice() { cekStatusTemplateDoc('invoice'); cekStatusTemplateDoc('kwitansi'); cekStatusTemplateDoc('kwitansi_vip'); const deals = JSON.parse(localStorage.getItem('historiDeal')) || []; const sel = document.getElementById('pilih-deal-invoice'); sel.innerHTML = '<option value="">-- Pilih Trip --</option>'; deals.forEach((d, i) => sel.innerHTML += `<option value="${i}">${d.nama} - ${d.tujuan}</option>`); document.getElementById('cetak-jatuh-tempo').valueAsDate = new Date(); }
@@ -970,7 +1124,7 @@
             if (counter.tahun !== tahun) counter = { tahun: tahun, inv: 0, kui: 0 };
             if (tipe === 'invoice') counter.inv += 1; else counter.kui += 1;
             
-            localStorage.setItem('counterDokumen', JSON.stringify(counter));
+            simpanDanSync('counterDokumen', counter);
             let urut = (tipe === 'invoice' ? counter.inv : counter.kui).toString().padStart(3, '0');
             return `${kodeDok}/AIT/${segmen}/${bulanRomawi}/${tahun}/${urut}`;
         }
@@ -997,7 +1151,7 @@
             const nomorDoc = generateNomorDokumen(tipe);
             if (tipe === 'invoice') allDeals[idx].noInvoice = nomorDoc;
             if (tipe === 'kwitansi') allDeals[idx].noKwitansi = nomorDoc;
-            localStorage.setItem('historiDeal', JSON.stringify(allDeals));
+            simpanDanSync('historiDeal', allDeals);
 
             const opsiTgl = { day: 'numeric', month: 'long', year: 'numeric' };
             const tglSekarang = new Date().toLocaleDateString('id-ID', opsiTgl);
@@ -1103,14 +1257,18 @@
                     let freshDeals = JSON.parse(localStorage.getItem('historiDeal'));
                     if(!freshDeals[idx].keuangan) freshDeals[idx].keuangan = [];
                     freshDeals[idx].keuangan.push({ tanggal: new Date().toISOString().slice(0, 10), tipe: 'Masuk', kategori: 'Pelunasan/DP Klien', keterangan: `Bayar via Cetak ${tipe.toUpperCase()}`, nominal: bayarNominal });
-                    localStorage.setItem('historiDeal', JSON.stringify(freshDeals));
+                    simpanDanSync('historiDeal', freshDeals);
                     alert("Berhasil dicatat di Arus Kas.");
                     renderDashboardTagihan(); 
                 }
             }
         }
 
-        window.onload = () => { initMasterData(); ['operasional','transportasi','penginapan','wisata','makan'].forEach(k => tambahBaris(k, k.charAt(0).toUpperCase() + k.slice(1))); };
+        window.onload = () => {
+            initMasterData();
+            ['operasional','transportasi','penginapan','wisata','makan'].forEach(k => tambahBaris(k, k.charAt(0).toUpperCase() + k.slice(1)));
+            tarikDataDariCloud(true);
+        };
     </script>
 </body>
 </html>
