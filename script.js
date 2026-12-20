@@ -2408,7 +2408,7 @@ async function cetakDokumenPDF(tipe) {
         doc.text(`Rp ${sisaNominal.toLocaleString('id-ID')}`, nilaiX, keuanganY + 7);
         doc.text(`${tglJatuhTempo}`, nilaiX, keuanganY + 10);
 
-        const metodeY = keuanganY + (isVip ? +18.5 : 19);
+        const metodeY = keuanganY + (isVip ? +17.5 : 19);
         if (metodeBayar === 'tunai') doc.text(`V`, 43.2, metodeY - 2);
         else if (metodeBayar === 'transfer') doc.text(`V`, 60.7, metodeY - 2);
         else if (metodeBayar === 'qris') doc.text(`V`, 43.2, metodeY + 1);
