@@ -2410,7 +2410,7 @@ async function cetakDokumenPDF(tipe) {
         if (metodeBayar === 'tunai') doc.text(`V`, 43.2, metodeY - 2);
         else if (metodeBayar === 'transfer') doc.text(`V`, 60.7, metodeY - 2);
         else if (metodeBayar === 'qris') doc.text(`V`, 43.2, metodeY + 1);
-        else if (metodeBayar === 'lainnya') { doc.text(`V`, 60.7, metodeY + 1.3); doc.text(`${metodeLain}`,76, metodeY + 1.7); }
+        else if (metodeBayar === 'lainnya') { doc.text(`V`, 60.7, metodeY + 1.3); doc.text(`${metodeLain}`,76, metodeY + 1.5); }
     }
 
     doc.save(`${tipe.toUpperCase()}_${deal.nama.replace(/\s+/g, '_')}.pdf`);
