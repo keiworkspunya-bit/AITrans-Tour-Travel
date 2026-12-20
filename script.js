@@ -2408,7 +2408,7 @@ async function cetakDokumenPDF(tipe) {
 
         const metodeY = keuanganY + 17.2;
         if (metodeBayar === 'tunai') doc.text(`V`, 43.2, metodeY - 2);
-        else if (metodeBayar === 'transfer') doc.text(`V`, 60.7, metodeY 3);
+        else if (metodeBayar === 'transfer') doc.text(`V`, 60.7, metodeY + 3);
         else if (metodeBayar === 'qris') doc.text(`V`, 43.2, metodeY + 1);
         else if (metodeBayar === 'lainnya') { doc.text(`V`, 60.7, metodeY + 1); doc.text(`${metodeLain}`, 75, metodeY); }
     }
