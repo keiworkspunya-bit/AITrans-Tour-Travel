@@ -2399,7 +2399,7 @@ async function cetakDokumenPDF(tipe) {
         doc.text(`${tglPerjalanan}`, startX, rincianY + 3.5);
         doc.text(`${deal.pax} Pax`, startX, rincianY + 6.8);
 
-        const keuanganY = rincianY + 15.5;
+        const keuanganY = rincianY + 15;
         const nilaiX = 58.0;
         doc.text(`Rp ${deal.grandTotal.toLocaleString('id-ID')}`, nilaiX, keuanganY);
         doc.text(`Rp ${bayarNominal.toLocaleString('id-ID')}`, nilaiX, keuanganY + 3.3);
