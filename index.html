@@ -43,6 +43,35 @@
         .task-item { display: flex; align-items: center; gap: 10px; padding: 10px; background: #FAFAFA; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; }
         .task-item.done { text-decoration: line-through; color: #7f8c8d; background: #f1f2f6; }
 
+        /* Dropdown Pencarian Live di Data Penawaran */
+        .search-trip-wrapper { position: relative; width: 100%; }
+        .dropdown-trip-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid var(--accent);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            max-height: 240px;
+            overflow-y: auto;
+            z-index: 500;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+            display: none;
+        }
+        .dropdown-trip-item {
+            padding: 10px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0ece4;
+            transition: background 0.15s;
+        }
+        .dropdown-trip-item:last-child { border-bottom: none; }
+        .dropdown-trip-item:hover, .dropdown-trip-item:active { background-color: #fdf6ec; }
+        .dropdown-trip-item .trip-title { font-weight: 600; color: var(--text-main); font-size: 0.9rem; display: block; }
+        .dropdown-trip-item .trip-meta { font-size: 0.75rem; color: #7f8c8d; display: block; margin-top: 2px; }
+        .dropdown-trip-empty { padding: 10px 12px; color: #7f8c8d; font-size: 0.85rem; text-align: center; }
+
         .logo-header { 
             height: 60px; 
             width: auto; 
@@ -63,22 +92,22 @@
 
         /* === PERBAIKAN TAMPILAN KHUSUS HP (MOBILE) === */
         @media (max-width: 768px) {
-            body { padding: 10px; }
+            body { padding: 8px; font-size: 13px; }
 
             .header-container {
-                padding: 10px 12px;
-                gap: 8px;
-                margin-bottom: 12px;
+                padding: 8px 10px;
+                gap: 6px;
+                margin-bottom: 10px;
             }
             .header-container h1 {
-                font-size: 0.95rem;
+                font-size: 0.85rem;
                 line-height: 1.25;
                 padding: 0 4px;
             }
-            .logo-header { height: 34px; }
+            .logo-header { height: 30px; }
             #logo-kiri-khusus { transform: scale(1.15); }
             #logo-kanan-khusus {
-                transform: scale(1.4);
+                transform: scale(1.35);
                 margin-right: 0;
             }
 
@@ -86,7 +115,7 @@
                 flex-wrap: nowrap;
                 overflow-x: auto;
                 gap: 6px;
-                margin-bottom: 14px;
+                margin-bottom: 12px;
                 padding-bottom: 4px;
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none;
@@ -95,49 +124,96 @@
             .btn-tab {
                 flex: 0 0 auto;
                 min-width: auto;
-                padding: 7px 12px;
-                font-size: 0.78rem;
+                padding: 6px 10px;
+                font-size: 0.72rem;
                 white-space: nowrap;
-                border-radius: 8px;
+                border-radius: 7px;
             }
 
             .card {
-                padding: 14px;
-                margin-bottom: 14px;
+                padding: 12px;
+                margin-bottom: 12px;
+                border-radius: 10px;
             }
             h2 {
-                font-size: 1rem;
-                padding-bottom: 8px;
+                font-size: 0.88rem;
+                padding-bottom: 6px;
+                margin-bottom: 10px;
             }
+            h3 { font-size: 0.88rem; }
 
             #laman-kalkulator .card:first-child > div:first-child {
                 flex-direction: column;
                 align-items: flex-start !important;
-                gap: 10px;
+                gap: 8px;
             }
             #mode-kalkulator {
                 width: 100%;
                 max-width: 100% !important;
-                font-size: 0.85rem;
+                font-size: 0.78rem !important;
+                padding: 7px 9px !important;
             }
 
+            input, select, textarea {
+                font-size: 0.78rem !important;
+                padding: 7px 9px !important;
+            }
+            .row { gap: 6px; margin-bottom: 8px; }
             .row > input,
             .row > select {
                 flex: 1 1 100%;
-                font-size: 0.88rem;
-                padding: 9px;
             }
+            .subtext { font-size: 0.72rem; }
+            .btn-add {
+                font-size: 0.78rem;
+                padding: 8px 10px;
+            }
+            .btn-icon {
+                font-size: 0.95rem;
+                margin: 0 2px;
+            }
+
             .baris-data {
                 background: #FAFAFA;
                 border: 1px solid var(--border);
                 border-radius: 8px;
-                padding: 10px;
-                margin-bottom: 10px;
+                padding: 8px;
+                margin-bottom: 8px;
+                font-size: 0.78rem;
             }
             .baris-data .harga-item,
             .baris-data .profit-item {
                 flex: 1 1 42%;
             }
+            .baris-data span { font-size: 0.78rem; }
+
+            /* Ringkasan Biaya lebih proporsional di HP */
+            .summary-card { margin-top: 16px; }
+            .summary-card p, .summary-card strong {
+                font-size: 0.78rem;
+                margin: 5px 0;
+            }
+            .summary-card h3 { font-size: 0.9rem; }
+
+            /* Tabel, Checkbox, dan Teks Penawaran */
+            table { font-size: 0.74rem !important; }
+            th, td { padding: 7px 6px !important; }
+            #panel-tabel-terpilih input[type="text"] { min-width: 110px; }
+            #area-checkbox-fasilitas label {
+                font-size: 0.78rem;
+                margin: 6px 0 !important;
+            }
+            #box-copypaste {
+                font-size: 0.78rem !important;
+                height: 200px !important;
+            }
+            .dashboard-box .nilai { font-size: 1.05rem !important; }
+
+            /* Dropdown Pencarian Live di HP */
+            .dropdown-trip-item { padding: 8px 10px; }
+            .dropdown-trip-item .trip-title { font-size: 0.78rem; }
+            .dropdown-trip-item .trip-meta { font-size: 0.68rem; }
+            .dropdown-trip-empty { font-size: 0.75rem; }
 
             #panel-tabel-terpilih > div[style*="grid-template-columns"],
             #panel-logistik-tugas,
@@ -155,7 +231,7 @@
     </style>
 </head>
 <body>
-    <div id="datalist-container"></div><datalist id="list-trip-tersimpan"></datalist>
+    <div id="datalist-container"></div>
     <div class="header-container">
         <!-- Logo Kiri -->
         <img src="1000425674.png" alt="Logo Kiri" class="logo-header" id="logo-kiri-khusus">
@@ -217,7 +293,13 @@
 
     <!-- DATA PENAWARAN -->
     <div id="laman-data-penawaran" style="display: none;">
-        <div class="card"><h2>Pencarian Trip</h2><input type="text" id="search-histori-trip" list="list-trip-tersimpan" placeholder="🔍 Ketik Nama Klien atau Tujuan..." onchange="muatTripDariDatalist()" style="width: 100%; padding: 12px; font-size: 1rem;"></div>
+        <div class="card">
+            <h2>Pencarian Trip</h2>
+            <div class="search-trip-wrapper">
+                <input type="text" id="search-histori-trip" autocomplete="off" placeholder="🔍 Ketik Nama Klien atau Tujuan..." oninput="filterDropdownTrip()" onfocus="filterDropdownTrip()" style="width: 100%; padding: 12px; font-size: 1rem;">
+                <div id="dropdown-hasil-trip" class="dropdown-trip-list"></div>
+            </div>
+        </div>
         <div id="panel-tabel-terpilih" style="display: none;">
             <div class="table-container"><table style="width:100%;"><thead><tr><th>Konsumen</th><th>Tujuan</th><th>Pax</th><th>Grand Total</th><th style="color:#3498db;">Profit</th><th>Total Akhir</th><th>Harga/Pax</th><th style="text-align: center;">Aksi</th></tr></thead><tbody><tr><td><input type="text" id="horiz-nama" oninput="updateHoriz()" style="width: 80px; border:none; border-bottom:1px solid #ccc; background:transparent;"></td><td><input type="text" id="horiz-tujuan" oninput="updateHoriz()" style="width: 80px; border:none; border-bottom:1px solid #ccc; background:transparent;"></td><td><input type="number" id="horiz-pax" oninput="updateHoriz()" style="width: 50px; border:none; border-bottom:1px solid #ccc; background:transparent;"></td><td><span id="horiz-modal" style="font-weight:bold;">0</span></td><td style="color:#2980b9; font-weight:bold;"><span id="horiz-profit">0</span></td><td><span id="horiz-total" style="font-weight:bold;">0</span></td><td><span id="horiz-hargapax">0</span></td><td style="text-align: center;"><button class="btn-icon" onclick="bukaDeepEdit()">✏️</button><button class="btn-icon" onclick="duplikatTrip()">📄</button><button class="btn-icon" style="color:#e74c3c;" onclick="hapusTrip()">🗑️</button></td></tr></tbody></table></div>
             <div id="deep-edit-container" class="deep-edit-container"><div style="display: flex; justify-content: space-between; align-items: center;"><h3>Edit Rincian Biaya Aktual</h3><button class="btn-close-modal" onclick="tutupDeepEdit()">Tutup Edit</button></div><div id="deep-edit-items-container"></div><div style="margin-top: 20px; padding: 15px; background: #353b48; border-radius: 6px; display: flex; align-items: center; justify-content: space-between;"><label style="color: #f1c40f; font-weight: bold; font-size: 1rem;">Keuntungan / Margin Tambahan Trip (Rp): </label><input type="text" id="deep-profit-global" placeholder="Nominal (Rp)" oninput="formatInputRupiah(this); updateDeepTotal();" style="width: 200px; padding: 10px; font-weight: bold;"></div><div style="display: flex; gap: 10px; margin-top: 20px;"><select id="deep-tambah-kategori" style="width: 150px; background: #2f3542; color: white; border: 1px solid #555;"><option value="Operasional">Operasional</option><option value="Transportasi">Transportasi</option><option value="Penginapan">Penginapan</option><option value="Wisata">Wisata</option><option value="Makan">Makan</option></select><button class="btn-add" onclick="tambahBarisDeepEdit()" style="background-color: #27ae60;">+ Tambah Item</button></div><button class="btn-add" onclick="simpanDeepEdit()" style="background-color: var(--accent); margin-top: 15px; width: 100%;">💾 Simpan Rincian Perubahan</button></div>
@@ -463,8 +545,95 @@
         }
         function simpanKalkulasi() { let md = getMasterData(); let isMasterUpdated = false; const tujuanVal = document.getElementById('tujuan').value.trim() || 'Tanpa Tujuan'; if(tujuanVal !== 'Tanpa Tujuan' && !md.Tujuan.find(x => x.nama.toLowerCase() === tujuanVal.toLowerCase())) { md.Tujuan.push({nama: tujuanVal}); isMasterUpdated = true; } let f = []; document.querySelectorAll('.baris-data').forEach(b => { const kat = b.getAttribute('data-kategori'); const n = b.querySelector('.nama-item').value.trim(); const h = getAngka(b.querySelector('.harga-item').value); if(n) { f.push({ kategori: kat, nama: n, pax: parseFloat(b.querySelector('.pax-item').value)||0, harga: h, profit: getAngka(b.querySelector('.profit-item').value) }); if(!md[kat].find(x => x.nama.toLowerCase() === n.toLowerCase())) { let locToSave = (kat === 'Operasional' || kat === 'Transportasi') ? 'Umum' : tujuanVal; md[kat].push({nama: n, harga: h, lokasi: locToSave}); isMasterUpdated = true; } } }); if(isMasterUpdated) { localStorage.setItem('masterDataTravel_v2', JSON.stringify(md)); initMasterData(tujuanVal); } const profitKeseluruhan = getAngka(document.getElementById('nominal-keuntungan').innerText); let h = JSON.parse(localStorage.getItem('historiPenawaran')) || []; h.push({ namaKlien: document.getElementById('nama').value||'Tanpa Nama', tujuan: tujuanVal, durasi: durasiTripTeks, tanggalString: document.getElementById('tanggal-trip').value||'-', pax: document.getElementById('pax-utama').value||1, fasilitas: f, profitGlobal: profitKeseluruhan }); localStorage.setItem('historiPenawaran', JSON.stringify(h)); alert("Trip Tersimpan!"); bukaLaman('data-penawaran'); }
 
-        function muatPencarianTrip() { const h = JSON.parse(localStorage.getItem('historiPenawaran')) || []; const dl = document.getElementById('list-trip-tersimpan'); dl.innerHTML = ''; h.forEach((t, i) => dl.innerHTML += `<option data-index="${i}" value="${t.namaKlien} - ${t.tujuan}"></option>`); document.getElementById('search-histori-trip').value = ''; document.getElementById('panel-tabel-terpilih').style.display = 'none'; document.getElementById('deep-edit-container').style.display = 'none'; document.getElementById('tgl-closing-deal').valueAsDate = new Date(); }
-        function muatTripDariDatalist() { const val = document.getElementById('search-histori-trip').value; const opt = document.querySelector(`#list-trip-tersimpan option[value="${val}"]`); if(opt) { activeTripIndex = parseInt(opt.getAttribute('data-index')); const t = JSON.parse(localStorage.getItem('historiPenawaran'))[activeTripIndex]; document.getElementById('panel-tabel-terpilih').style.display='block'; document.getElementById('deep-edit-container').style.display='none'; document.getElementById('horiz-nama').value = t.namaKlien; document.getElementById('horiz-tujuan').value = t.tujuan; document.getElementById('horiz-pax').value = t.pax; let m=0, pr = t.profitGlobal || 0; t.fasilitas.forEach(f => { m += (f.harga*f.pax); pr += (f.profit*f.pax); }); document.getElementById('horiz-modal').innerText = m.toLocaleString('id-ID'); document.getElementById('horiz-profit').innerText = pr.toLocaleString('id-ID'); document.getElementById('horiz-total').innerText = (m+pr).toLocaleString('id-ID'); document.getElementById('horiz-hargapax').innerText = Math.round((m+pr)/t.pax).toLocaleString('id-ID'); let html = ''; t.fasilitas.forEach(f => html += `<label style="display:block; margin: 8px 0;"><input type="checkbox" class="cb-fasilitas" data-kategori="${f.kategori}" value="${f.nama}" onchange="rangkaiTeksPenawaran()" checked> <b>[${f.kategori}]</b> ${f.nama}</label>`); document.getElementById('area-checkbox-fasilitas').innerHTML = html; rangkaiTeksPenawaran(); } else { document.getElementById('panel-tabel-terpilih').style.display='none'; } }
+        /* === PENCARIAN LIVE DATA PENAWARAN (MUNCUL DARI 1 HURUF) === */
+        function muatPencarianTrip() {
+            document.getElementById('search-histori-trip').value = '';
+            document.getElementById('dropdown-hasil-trip').style.display = 'none';
+            document.getElementById('panel-tabel-terpilih').style.display = 'none';
+            document.getElementById('deep-edit-container').style.display = 'none';
+            document.getElementById('tgl-closing-deal').valueAsDate = new Date();
+        }
+
+        function filterDropdownTrip() {
+            const h = JSON.parse(localStorage.getItem('historiPenawaran')) || [];
+            const input = document.getElementById('search-histori-trip');
+            const dropdown = document.getElementById('dropdown-hasil-trip');
+            const keyword = input.value.trim().toLowerCase();
+
+            if (h.length === 0) {
+                dropdown.innerHTML = '<div class="dropdown-trip-empty">Belum ada data penawaran tersimpan.</div>';
+                dropdown.style.display = 'block';
+                return;
+            }
+
+            let daftar = h.map((t, i) => ({ t, i }));
+            if (keyword !== '') {
+                daftar = daftar.filter(item => {
+                    const nama = (item.t.namaKlien || '').toLowerCase();
+                    const tujuan = (item.t.tujuan || '').toLowerCase();
+                    const gabungan = `${nama} - ${tujuan}`;
+                    return nama.includes(keyword) || tujuan.includes(keyword) || gabungan.includes(keyword);
+                });
+                daftar.sort((a, b) => {
+                    const aStarts = (a.t.namaKlien || '').toLowerCase().startsWith(keyword) || (a.t.tujuan || '').toLowerCase().startsWith(keyword);
+                    const bStarts = (b.t.namaKlien || '').toLowerCase().startsWith(keyword) || (b.t.tujuan || '').toLowerCase().startsWith(keyword);
+                    if (aStarts && !bStarts) return -1;
+                    if (!aStarts && bStarts) return 1;
+                    return b.i - a.i;
+                });
+            } else {
+                daftar.reverse();
+            }
+
+            if (daftar.length === 0) {
+                dropdown.innerHTML = '<div class="dropdown-trip-empty">Trip tidak ditemukan.</div>';
+            } else {
+                dropdown.innerHTML = daftar.map(item => `
+                    <div class="dropdown-trip-item" onclick="pilihTripPenawaran(${item.i})">
+                        <span class="trip-title">${item.t.namaKlien} - ${item.t.tujuan}</span>
+                        <span class="trip-meta">${item.t.pax} Pax | ${item.t.tanggalString || '-'}</span>
+                    </div>
+                `).join('');
+            }
+            dropdown.style.display = 'block';
+        }
+
+        function pilihTripPenawaran(idx) {
+            const h = JSON.parse(localStorage.getItem('historiPenawaran')) || [];
+            const t = h[idx];
+            if (!t) return;
+
+            activeTripIndex = idx;
+            document.getElementById('search-histori-trip').value = `${t.namaKlien} - ${t.tujuan}`;
+            document.getElementById('dropdown-hasil-trip').style.display = 'none';
+            document.getElementById('panel-tabel-terpilih').style.display = 'block';
+            document.getElementById('deep-edit-container').style.display = 'none';
+
+            document.getElementById('horiz-nama').value = t.namaKlien;
+            document.getElementById('horiz-tujuan').value = t.tujuan;
+            document.getElementById('horiz-pax').value = t.pax;
+
+            let m = 0, pr = t.profitGlobal || 0;
+            t.fasilitas.forEach(f => { m += (f.harga * f.pax); pr += (f.profit * f.pax); });
+            document.getElementById('horiz-modal').innerText = m.toLocaleString('id-ID');
+            document.getElementById('horiz-profit').innerText = pr.toLocaleString('id-ID');
+            document.getElementById('horiz-total').innerText = (m + pr).toLocaleString('id-ID');
+            document.getElementById('horiz-hargapax').innerText = Math.round((m + pr) / t.pax).toLocaleString('id-ID');
+
+            let html = '';
+            t.fasilitas.forEach(f => html += `<label style="display:block; margin: 8px 0;"><input type="checkbox" class="cb-fasilitas" data-kategori="${f.kategori}" value="${f.nama}" onchange="rangkaiTeksPenawaran()" checked> <b>[${f.kategori}]</b> ${f.nama}</label>`);
+            document.getElementById('area-checkbox-fasilitas').innerHTML = html;
+            rangkaiTeksPenawaran();
+        }
+
+        document.addEventListener('click', function(e) {
+            const wrapper = document.querySelector('.search-trip-wrapper');
+            const dropdown = document.getElementById('dropdown-hasil-trip');
+            if (wrapper && dropdown && !wrapper.contains(e.target)) {
+                dropdown.style.display = 'none';
+            }
+        });
+
         function updateHoriz() { if(activeTripIndex===null) return; let h = JSON.parse(localStorage.getItem('historiPenawaran')); h[activeTripIndex].namaKlien = document.getElementById('horiz-nama').value; h[activeTripIndex].tujuan = document.getElementById('horiz-tujuan').value; h[activeTripIndex].pax = parseFloat(document.getElementById('horiz-pax').value)||1; document.getElementById('horiz-hargapax').innerText = Math.round(getAngka(document.getElementById('horiz-total').innerText) / h[activeTripIndex].pax).toLocaleString('id-ID'); localStorage.setItem('historiPenawaran', JSON.stringify(h)); rangkaiTeksPenawaran(); }
         function duplikatTrip() { let h=JSON.parse(localStorage.getItem('historiPenawaran')); let c=JSON.parse(JSON.stringify(h[activeTripIndex])); c.namaKlien+=" (Copy)"; h.push(c); localStorage.setItem('historiPenawaran', JSON.stringify(h)); muatPencarianTrip(); alert("Diduplikat!"); }
         function hapusTrip() { if(confirm("Yakin hapus?")) { let h=JSON.parse(localStorage.getItem('historiPenawaran')); h.splice(activeTripIndex, 1); localStorage.setItem('historiPenawaran', JSON.stringify(h)); muatPencarianTrip(); } }
@@ -476,7 +645,7 @@
         function tambahBarisDeepEdit() { tempFasilitasData.push({ kategori: document.getElementById('deep-tambah-kategori').value, nama: 'Baru', pax: document.getElementById('horiz-pax').value||1, harga: 0, profit: 0 }); renderDeepEditItems(); }
         function hapusBarisDeepEdit(i) { tempFasilitasData.splice(i, 1); renderDeepEditItems(); updateDeepTotal(); }
         function updateDeepTotal() { tempFasilitasData.forEach((f, i) => { const el=document.getElementById(`deep-sub-${i}`); if(el) el.innerText=`Rp ${((f.harga*f.pax)+(f.profit*f.pax)).toLocaleString('id-ID')}`; }); }
-        function simpanDeepEdit() { let h = JSON.parse(localStorage.getItem('historiPenawaran')); h[activeTripIndex].fasilitas = tempFasilitasData; h[activeTripIndex].profitGlobal = getAngka(document.getElementById('deep-profit-global').value); localStorage.setItem('historiPenawaran', JSON.stringify(h)); tutupDeepEdit(); document.getElementById('search-histori-trip').value = `${h[activeTripIndex].namaKlien} - ${h[activeTripIndex].tujuan}`; muatTripDariDatalist(); alert("Rincian Diperbarui!"); }
+        function simpanDeepEdit() { let h = JSON.parse(localStorage.getItem('historiPenawaran')); h[activeTripIndex].fasilitas = tempFasilitasData; h[activeTripIndex].profitGlobal = getAngka(document.getElementById('deep-profit-global').value); localStorage.setItem('historiPenawaran', JSON.stringify(h)); tutupDeepEdit(); pilihTripPenawaran(activeTripIndex); alert("Rincian Diperbarui!"); }
         function rangkaiTeksPenawaran() { const t = JSON.parse(localStorage.getItem('historiPenawaran'))[activeTripIndex]; let teks = `Halo Kak ${document.getElementById('horiz-nama').value}!\nPenawaran trip *${document.getElementById('horiz-tujuan').value}*:\nTanggal: ${t.tanggalString}\n${t.durasi}\nHarga: *Rp ${document.getElementById('horiz-hargapax').innerText} / pax*\n\n*FASILITAS:*\n`; let grp = {}; document.querySelectorAll('.cb-fasilitas:checked').forEach(cb => { const k=cb.getAttribute('data-kategori'); if(!grp[k]) grp[k]=[]; grp[k].push(cb.value); }); for (const [k, d] of Object.entries(grp)) { teks += `\n[${k}]\n`; d.forEach(n => teks += `- ${n}\n`); } document.getElementById('box-copypaste').value = teks; }
         function copyKeClipboard() { document.getElementById('box-copypaste').select(); document.execCommand('copy'); }
         function simpanKeDeal() { 
@@ -516,7 +685,7 @@
 
         function renderTabelDeal() { const h = JSON.parse(localStorage.getItem('historiDeal')) || []; const tb = document.getElementById('isi-tabel-deal'); tb.innerHTML = ''; h.forEach((d, i) => { const bln = d.tglDeal ? d.tglDeal.substring(0, 7) : '-'; const hargapax = Math.round(d.grandTotal/d.pax); tb.innerHTML += `<tr><td><b>${bln}</b></td><td>${d.nama}</td><td>${d.tujuan}</td><td>${d.pax}</td><td>Rp ${parseInt(d.grandTotal - d.profit).toLocaleString('id-ID')}</td><td style="color:#2980b9; font-weight:bold;">Rp ${parseInt(d.profit).toLocaleString('id-ID')}</td><td>Rp ${parseInt(d.grandTotal).toLocaleString('id-ID')}</td><td>Rp ${hargapax.toLocaleString('id-ID')}</td><td style="text-align:center;"><button class="btn-icon" onclick="lihatDetailDeal(${i})">📄</button><button class="btn-icon" onclick="hapusDeal(${i})" style="color:#e74c3c;">🗑️</button></td></tr>`; }); }
         function hapusDeal(i) { if(confirm("Hapus?")) { let h=JSON.parse(localStorage.getItem('historiDeal')); h.splice(i,1); localStorage.setItem('historiDeal', JSON.stringify(h)); renderTabelDeal(); } }
-        function lihatDetailDeal(i) { const d = JSON.parse(localStorage.getItem('historiDeal'))[i]; document.getElementById('modal-judul').innerText = `Rincian: ${d.nama}`; let html = `<div style="display:flex; justify-content:space-between; border-bottom:2px solid var(--accent); padding-bottom:10px; margin-bottom:15px;"><div><b>Tujuan:</b> ${d.tujuan}<br><b>Pax:</b> ${d.pax}</div><div style="text-align:right;"><b>Profit:</b> Rp ${parseInt(d.profit).toLocaleString('id-ID')}<br><b style="font-size:1.1rem; color:var(--text-main);">Total Akhir: Rp ${parseInt(d.grandTotal).toLocaleString('id-ID')}</b></div></div>`; ['Operasional', 'Transportasi', 'Penginapan', 'Wisata', 'Makan'].forEach(k => { let fKat = d.fasilitasLengkap.filter(x => x.kategori === k); if(fKat.length > 0) { html += `<div style="background:#f1f2f6; padding:5px 10px; font-weight:bold; margin-top:10px;">[${k}]</div><ul style="padding-left:20px;">`; fKat.forEach(f => html += `<li><b>${f.nama}</b> &mdash; ${f.pax} Unit &mdash; @ Rp ${f.harga.toLocaleString('id-ID')} <br><small color="#7f8c8d">(Subtotal: Rp ${((f.harga*f.pax)+(f.profit*f.pax)).toLocaleString('id-ID')})</small></li>`); html += `</ul>`; } }); document.getElementById('modal-isi').innerHTML = html; document.getElementById('modal-rincian').style.display = 'flex'; }
+        function lihatDetailDeal(i) { const d = JSON.parse(localStorage.getItem('historiDeal'))[i]; document.getElementById('modal-judul').innerText = `Rincian: ${d.nama}`; let html = `<div style="display:flex; justify-content:space-between; border-bottom:2px solid var(--accent); padding-bottom:10px; margin-bottom:15px;"><div><b>Tujuan:</b> ${d.tujuan}<br><b>Pax:</b> ${d.pax}</div><div style="text-align:right;"><b>Profit:</b> Rp ${parseInt(d.profit).toLocaleString('id-ID')}<br><b style="font-size:1.1rem; color:var(--text-main);">Total Akhir: Rp ${parseInt(d.grandTotal).toLocaleString('id-ID')}</b></div></div>`; ['Operasional', 'Transportasi', 'Penginapan', 'Wisata', 'Makan'].forEach(k => { let fKat = d.fasilitasLengkap.filter(x => x.kategori === k); if(fKat.length > 0) { html += `<div style="background:#f1f2f6; padding:5px 10px; font-weight:bold; margin-top:10px;">[${k}]</div><ul style="padding-left:20px;">`; fKat.forEach(f => html += `<li><b>${f.nama}</b> - ${f.pax} Unit - @ Rp ${f.harga.toLocaleString('id-ID')} <br><small color="#7f8c8d">(Subtotal: Rp ${((f.harga*f.pax)+(f.profit*f.pax)).toLocaleString('id-ID')})</small></li>`); html += `</ul>`; } }); document.getElementById('modal-isi').innerHTML = html; document.getElementById('modal-rincian').style.display = 'flex'; }
         function eksporRekapDeal(format) { const h = JSON.parse(localStorage.getItem('historiDeal')) || []; if(h.length === 0) return alert("Kosong."); let header = ["Bulan", "Nama", "Tujuan", "Pax", "Grand Total (Modal)", "Profit (Rp)", "Total Akhir (Rp)", "Harga/Pax"]; let data = h.map(d => [d.tglDeal?d.tglDeal.substring(0,7):'-', d.nama, d.tujuan, d.pax, (d.grandTotal-d.profit), d.profit, d.grandTotal, Math.round(d.grandTotal/d.pax)]); if(format === 'excel') { const ws = XLSX.utils.aoa_to_sheet([header, ...data]); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Rekap Deal"); XLSX.writeFile(wb, "Rekap_Deal.xlsx"); } }
 
         function initLamanLogistik() { renderStokMaster(); const deals = JSON.parse(localStorage.getItem('historiDeal')) || []; const sel = document.getElementById('pilih-deal-logistik'); sel.innerHTML = '<option value="">-- Pilih Trip --</option>'; deals.forEach((d, i) => sel.innerHTML += `<option value="${i}">${d.nama} - ${d.tujuan}</option>`); document.getElementById('panel-logistik-tugas').style.display = 'none'; }
