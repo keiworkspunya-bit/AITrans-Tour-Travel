@@ -2399,16 +2399,16 @@ async function cetakDokumenPDF(tipe) {
         doc.text(`${tglPerjalanan}`, startX, rincianY + 3.5);
         doc.text(`${deal.pax} Pax`, startX, rincianY + 6.8);
 
-        const keuanganY = rincianY + 14.9;
+        const keuanganY = rincianY + 15;
         const nilaiX = 58.0;
         doc.text(`Rp ${deal.grandTotal.toLocaleString('id-ID')}`, nilaiX, keuanganY);
         doc.text(`Rp ${bayarNominal.toLocaleString('id-ID')}`, nilaiX, keuanganY + 3.3);
         doc.text(`Rp ${sisaNominal.toLocaleString('id-ID')}`, nilaiX, keuanganY + 7);
         doc.text(`${tglJatuhTempo}`, nilaiX, keuanganY + 10);
 
-        const metodeY = keuanganY + 17.2;
+        const metodeY = keuanganY + 17.7;
         if (metodeBayar === 'tunai') doc.text(`V`, 43.2, metodeY - 2);
-        else if (metodeBayar === 'transfer') doc.text(`V`, 60.7, metodeY + 1.5);
+        else if (metodeBayar === 'transfer') doc.text(`V`, 60.7, metodeY - 2);
         else if (metodeBayar === 'qris') doc.text(`V`, 43.2, metodeY + 1);
         else if (metodeBayar === 'lainnya') { doc.text(`V`, 60.7, metodeY + 1); doc.text(`${metodeLain}`, 75, metodeY); }
     }
